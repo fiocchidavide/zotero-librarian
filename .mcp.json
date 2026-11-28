@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "zotero": {
-      "command": "uvx",
-      "args": ["--from", "zotero-mcp-server", "zotero-mcp", "serve"],
+      "command": "uv",
+      "args": ["run", "--quiet", "--locked", "--project", "${CLAUDE_PLUGIN_ROOT}/server", "zotero-mcp", "serve"],
       "env": {
         "ZOTERO_LOCAL": "true"
       }

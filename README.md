@@ -41,8 +41,9 @@ up by hand.
 - **`mutool`** (from MuPDF) on PATH — the only PDF tool needed. No OCR toolchain is
   required; pages are rendered and read directly. `brew install mupdf-tools`, or
   `apt install mupdf-tools`.
-- **[`uv`](https://docs.astral.sh/uv/)** on PATH. The bundled MCP server runs via `uvx`,
-  and the modules in `lib/` are run with `uv run`. Nothing needs installing by hand.
+- **[`uv`](https://docs.astral.sh/uv/)** on PATH. The bundled MCP server runs with
+  `uv run` from `server/`, and the modules in `lib/` are run with `uv run`. Nothing needs
+  installing by hand.
 - **A Google Books API key** in `GB_KEY`. Unauthenticated, Google Books returns HTTP 429
   on every request and is useless; with a key it is the single best metadata source, so
   ISBN imports are much weaker without one. Export it from your shell profile — never
@@ -60,6 +61,8 @@ skills/zotero-librarian/
     metadata.md               source coverage, the traps, the cleanup rules
     structure.md              collections, tag vocabulary, saved searches, fields
     mcp-notes.md              real tool inventory, what doesn't exist, API traps
+server/                       the Zotero MCP server: pyproject.toml pins zotero-mcp-server,
+                              uv.lock pins its dependencies (bump both together, on purpose)
 lib/                          tested code — don't reimplement
   sources.py                  five source adapters + on-disk response cache
   norm.py                     edition() — MARC 250 / free text -> edition NUMBER

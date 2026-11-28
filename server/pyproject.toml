@@ -1,0 +1,21 @@
+# The Zotero MCP server (zotero-mcp-server on PyPI, github.com/54yyyu/zotero-mcp),
+# as a locked uv project: the exact version is below and uv.lock pins every
+# dependency with hashes, so the server only changes when this file and the
+# lock are bumped on purpose. `uvx --from zotero-mcp-server` would fetch the
+# newest release at every start.
+#
+# To update: change the version, run `uv lock --upgrade` here, read what
+# changed (server and lock diff), and commit both files together.
+[project]
+name = "zotero-librarian-server"
+version = "0"
+requires-python = ">=3.12"
+dependencies = ["zotero-mcp-server==0.17.4"]
+
+[tool.uv]
+package = false
+# Only resolve releases at least a week old: a compromised release is usually
+# caught and yanked within days, before it can get into this lock.
+exclude-newer = "7 days"
+# The server itself is pinned exactly and reviewed on each bump, so it is exempt.
+exclude-newer-package = { zotero-mcp-server = false }
